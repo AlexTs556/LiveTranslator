@@ -1,35 +1,37 @@
+[![en](https://img.shields.io/badge/lang-English-blue)](README.md) [![ru](https://img.shields.io/badge/lang-Русский-green)](README.ru.md)
+
 # Live Translator
 
-Десктопное приложение для Linux, которое в реальном времени распознаёт речь из системного аудио (звонки, видео, стримы) и переводит её на выбранный язык.
+A Linux desktop application that captures system audio in real time (calls, videos, streams), recognizes speech, and translates it into a selected language.
 
-Идеально подходит для видеозвонков (Teams, Google Meet, Zoom) — слышите собеседника на иностранном языке, а на экране появляется перевод.
+Perfect for video calls (Teams, Google Meet, Zoom) — hear someone speaking a foreign language while the translation appears on screen.
 
-## Возможности
+## Features
 
-- Захват любого системного аудио через PipeWire/PulseAudio
-- Распознавание речи через [faster-whisper](https://github.com/SYSTRAN/faster-whisper) на GPU (CUDA)
-- Перевод через облачные и локальные LLM:
-  - **Groq** (облако, бесплатный API) — llama-3.3-70b, llama-3.1-8b
-  - **Ollama** (локально) — Gemma 3 4B, Gemma 3 12B
-- Поддержка 16 языков распознавания и перевода
-- Контекстный перевод — модель учитывает предыдущие фразы для связности
-- Сохранение настроек между запусками
-- Экспорт текста в файл
+- Capture any system audio via PipeWire/PulseAudio
+- Speech recognition via [faster-whisper](https://github.com/SYSTRAN/faster-whisper) on GPU (CUDA)
+- Translation through cloud and local LLMs:
+  - **Groq** (cloud, free API) — llama-3.3-70b, llama-3.1-8b
+  - **Ollama** (local) — Gemma 3 4B, Gemma 3 12B
+- 16 languages for recognition and translation
+- Context-aware translation — the model considers previous phrases for coherence
+- Persistent settings between sessions
+- Export text to file
 
-## Системные требования
+## System Requirements
 
-| Компонент | Требование |
-|-----------|-----------|
-| ОС | Linux (Ubuntu 22.04+, Fedora 38+, Arch) |
+| Component | Requirement |
+|-----------|------------|
+| OS | Linux (Ubuntu 22.04+, Fedora 38+, Arch) |
 | Python | 3.10+ |
-| GPU | NVIDIA с поддержкой CUDA (GTX 1060+ / RTX) |
-| VRAM | 2 ГБ+ (рекомендуется 4 ГБ+) |
-| Аудиосервер | PipeWire (рекомендуется) или PulseAudio |
-| Драйверы | NVIDIA проприетарные (nvidia-driver-535+) |
+| GPU | NVIDIA with CUDA support (GTX 1060+ / RTX) |
+| VRAM | 2 GB+ (4 GB+ recommended) |
+| Audio server | PipeWire (recommended) or PulseAudio |
+| Drivers | NVIDIA proprietary (nvidia-driver-535+) |
 
-## Установка
+## Installation
 
-### 1. Системные зависимости
+### 1. System dependencies
 
 ```bash
 # Ubuntu / Debian
@@ -42,7 +44,7 @@ sudo dnf install python3-devel portaudio pipewire-pulseaudio
 sudo pacman -S python portaudio pipewire-pulse
 ```
 
-### 2. Установка приложения
+### 2. Install the application
 
 ```bash
 git clone https://github.com/AlexTs556/LiveTranslator.git
@@ -50,81 +52,82 @@ cd LiveTranslator
 bash install.sh
 ```
 
-Скрипт автоматически:
-- Проверит Python, GPU, аудиосервер
-- Создаст виртуальное окружение в `~/.local/share/live-translator/`
-- Установит Python-зависимости (~2.2 ГБ, в основном CUDA-библиотеки)
-- Создаст ярлык в меню приложений
+The script will automatically:
+- Check Python, GPU, and audio server
+- Create a virtual environment in `~/.local/share/live-translator/`
+- Install Python dependencies (~2.2 GB, mostly CUDA libraries)
+- Create a desktop menu shortcut
 
-### 3. Настройка перевода
+### 3. Set up translation
 
-#### Вариант A: Groq (облако, рекомендуется для начала)
+#### Option A: Groq (cloud, recommended to start)
 
-1. Зарегистрируйтесь на [console.groq.com](https://console.groq.com)
-2. Создайте API-ключ (бесплатно)
-3. Вставьте ключ в поле "Groq API Key" в приложении
+1. Sign up at [console.groq.com](https://console.groq.com)
+2. Create an API key (free)
+3. Paste the key into the "Groq API Key" field in the app
 
-#### Вариант B: Ollama (локально)
+#### Option B: Ollama (local)
 
 ```bash
-# Установка Ollama
+# Install Ollama
 curl -fsSL https://ollama.ai/install.sh | sh
 
-# Загрузка модели (выберите одну)
-ollama pull gemma3:4b    # ~3 ГБ, быстрая
-ollama pull gemma3:12b   # ~8 ГБ, качественнее
+# Download a model (pick one)
+ollama pull gemma3:4b    # ~3 GB, fast
+ollama pull gemma3:12b   # ~8 GB, better quality
 ```
 
-## Запуск
+## Usage
 
 ```bash
-# Через launcher
+# Via launcher
 ~/.local/share/live-translator/run.sh
 
-# Или через меню приложений: "Live Translator"
+# Or from the app menu: "Live Translator"
 
-# Или напрямую из репозитория (для разработки)
+# Or directly from the repo (for development)
 cd LiveTranslator
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python app.py
 ```
 
-## Использование
+### How to use
 
-1. **Выберите модель Whisper** — `small` для баланса скорости/качества, `medium` или `large-v3` для лучшего распознавания
-2. **Выберите язык аудио** — или оставьте "Автоопределение"
-3. Нажмите **Старт** — начнётся захват и распознавание системного аудио
-4. Для перевода:
-   - Отметьте чекбокс **Перевод**
-   - Выберите **модель перевода** и **целевой язык**
-   - Для Groq-моделей введите **API-ключ**
-5. Распознанный текст появится слева, перевод — справа
+1. **Select a Whisper model** — `small` for speed/quality balance, `medium` or `large-v3` for better recognition
+2. **Select audio language** — or leave "Auto-detect"
+3. Click **Start** — system audio capture and recognition will begin
+4. For translation:
+   - Check the **Translation** checkbox
+   - Select a **translation model** and **target language**
+   - For Groq models, enter your **API key**
+5. Recognized text appears on the left, translation on the right
 
-## Структура проекта
+## Project Structure
 
 ```
 LiveTranslator/
-├── app.py              # Главное приложение (GUI + распознавание + перевод)
-├── requirements.txt    # Python-зависимости
-├── install.sh          # Скрипт установки
-├── uninstall.sh        # Скрипт удаления
-├── tests/              # Тесты отдельных компонентов
-│   ├── test_capture.py # Тест захвата аудио
-│   ├── test_whisper.py # Тест распознавания
-│   └── live_console.py # Консольная транскрипция
-├── CHANGELOG.md        # История изменений
-└── README.md           # Этот файл
+├── app.py              # Main application (GUI + recognition + translation)
+├── requirements.txt    # Python dependencies
+├── install.sh          # Installation script
+├── uninstall.sh        # Uninstallation script
+├── tests/              # Component tests
+│   ├── test_capture.py # Audio capture test
+│   ├── test_whisper.py # Recognition test
+│   └── live_console.py # Console transcription
+├── CHANGELOG.md        # Change history
+├── README.md           # This file
+└── README.ru.md        # Russian documentation
 ```
 
-## Удаление
+## Uninstall
 
 ```bash
 bash uninstall.sh
 ```
 
-Удаляет приложение, виртуальное окружение, ярлык и настройки.
+Removes the application, virtual environment, shortcut, and settings.
 
-## Лицензия
+## License
 
 MIT
